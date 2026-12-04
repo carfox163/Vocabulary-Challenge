@@ -57,6 +57,7 @@
             margin: 0;
             letter-spacing: 1px;
             display: inline-block;
+            word-break: keep-all;   /* 括号里的中文不要在字中间断开，只在空格处换行 */
         }
 
         #timer {
@@ -842,11 +843,8 @@
                 if (nextBtnA) {
                     nextBtnA.textContent = '下一个';
                 }
-                // 分组为1组时标题显示单人模式
-                const mainTitle1 = document.querySelector('.main-title');
-                if (mainTitle1) {
-                    mainTitle1.textContent = 'Vocabulary Challenge (单人模式)';
-                }
+                // 分组为1组时标题显示单人模式（已点“查看答案”则显示单人学习模式）
+                updateSingleModeTitle();
             } else {
                 gameContainer.style.justifyContent = 'space-around';
                 const groupA = document.getElementById('groupA');
@@ -1018,12 +1016,23 @@
             if (singleAnswerMode) {
                 singleAnswerMode = false;
                 updateAnswerButton();
+                updateSingleModeTitle();
                 hideAnswer('A');
             } else {
                 singleAnswerMode = true;
                 updateAnswerButton();
+                updateSingleModeTitle();
                 revealAnswer('A', true);
             }
+        }
+
+        // 单人模式标题：点“查看答案”进入学习状态时显示“单人学习模式”，再点“隐藏答案”恢复“单人模式”
+        function updateSingleModeTitle() {
+            const title = document.querySelector('.main-title');
+            if (!title || groupsCount !== 1) return;
+            title.textContent = singleAnswerMode
+                ? 'Vocabulary Challenge (单人学习模式)'
+                : 'Vocabulary Challenge (单人模式)';
         }
 
         // 同步按钮文字
