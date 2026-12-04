@@ -843,7 +843,7 @@
                 if (nextBtnA) {
                     nextBtnA.textContent = '下一个';
                 }
-                // 分组为1组时标题显示单人模式（已点“查看答案”则显示单人学习模式）
+                // 分组为1组时标题显示单人模式（已点“查看答案”则显示学习模式）
                 updateSingleModeTitle();
             } else {
                 gameContainer.style.justifyContent = 'space-around';
@@ -1026,12 +1026,12 @@
             }
         }
 
-        // 单人模式标题：点“查看答案”进入学习状态时显示“单人学习模式”，再点“隐藏答案”恢复“单人模式”
+        // 单人模式标题：点“查看答案”进入学习状态时显示“学习模式”，再点“隐藏答案”恢复“单人模式”
         function updateSingleModeTitle() {
             const title = document.querySelector('.main-title');
             if (!title || groupsCount !== 1) return;
             title.textContent = singleAnswerMode
-                ? 'Vocabulary Challenge (单人学习模式)'
+                ? 'Vocabulary Challenge (学习模式)'
                 : 'Vocabulary Challenge (单人模式)';
         }
 
